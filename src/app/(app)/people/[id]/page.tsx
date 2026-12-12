@@ -66,8 +66,8 @@ export default function PersonPage() {
         {profile.id !== me.id ? (
           <div className="flex flex-wrap gap-2 pt-2">
             <Button
-              onClick={() => {
-                const res = likeProfile(profile.id);
+              onClick={async () => {
+                const res = await likeProfile(profile.id);
                 if (res.conversationId) router.push(`/chat/${res.conversationId}`);
               }}
               disabled={liked}

@@ -14,8 +14,8 @@ export function ProfileCard({ profile }: { profile: Profile }) {
   const likes = useAppStore((s) => s.likes);
   const liked = Boolean(me && likes.some((l) => l.fromId === me.id && l.toId === profile.id));
 
-  function connect() {
-    const result = likeProfile(profile.id);
+  async function connect() {
+    const result = await likeProfile(profile.id);
     if (result.matched && result.conversationId) {
       router.push(`/chat/${result.conversationId}`);
     }
