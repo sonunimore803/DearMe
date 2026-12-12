@@ -14,6 +14,7 @@ export function SignupForm() {
   const signup = useAppStore((s) => s.signup);
   const [method, setMethod] = useState<"email" | "phone">("email");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     displayName: "",
     email: "",
@@ -25,9 +26,12 @@ export function SignupForm() {
     confirmAdult: false,
   });
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const result = signup({ ...form, method });
+    setError("");
+    setLoading(true);
+    const result = await signup({ ...form, method });
+    setLoading(false);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -66,7 +70,7 @@ export function SignupForm() {
       ) : (
         <Input
           type="tel"
-          placeholder="Phone (+15551234567)"
+          placeholder="Phone (+919876543210)"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
           required
@@ -74,7 +78,7 @@ export function SignupForm() {
       )}
       <Input
         type="password"
-        placeholder="Password"
+        placeholder="Password (min 6 characters)"
         value={form.password}
         onChange={(e) => setForm({ ...form, password: e.target.value })}
         required
@@ -114,8 +118,8 @@ export function SignupForm() {
         I confirm I am 18 or older and this platform is for adults only.
       </label>
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
-      <Button type="submit" className="w-full">
-        Create free account
+      <Button type="submit" className="w-full" disabled={loading}>
+        {loading ? "Creating account..." : "Create free account"}
       </Button>
       <p className="text-center text-sm text-tg-muted">
         Already have an account?{" "}
@@ -133,10 +137,14 @@ export function LoginForm() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const result = login({ identifier, password });
+    setError("");
+    setLoading(true);
+    const result = await login({ identifier, password });
+    setLoading(false);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -147,7 +155,7 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <Input
-        placeholder="Email or phone"
+        placeholder="Email"
         value={identifier}
         onChange={(e) => setIdentifier(e.target.value)}
         required
@@ -160,8 +168,8 @@ export function LoginForm() {
         required
       />
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
-      <Button type="submit" className="w-full">
-        Log in
+      <Button type="submit" className="w-full" disabled={loading}>
+        {loading ? "Logging in..." : "Log in"}
       </Button>
       <p className="text-center text-sm text-tg-muted">
         New here?{" "}
