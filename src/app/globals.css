@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tg-bg: #e7ebf0;
+  --tg-sidebar: #ffffff;
+  --tg-chat: #8eabbf;
+  --tg-in: #ffffff;
+  --tg-out: #eeffde;
+  --tg-fg: #0f1419;
+  --tg-muted: #707579;
+  --tg-border: #dfe3e8;
+  --tg-accent: #3390ec;
+  --tg-chip: #f1f3f5;
+  --tg-input: #f4f4f5;
+}
+
+.dark {
+  --tg-bg: #0e1621;
+  --tg-sidebar: #17212b;
+  --tg-chat: #0e1621;
+  --tg-in: #182533;
+  --tg-out: #2b5278;
+  --tg-fg: #e4ecf2;
+  --tg-muted: #8a9aaa;
+  --tg-border: #101921;
+  --tg-accent: #5288c1;
+  --tg-chip: #232e3c;
+  --tg-input: #242f3d;
+}
+
+@theme inline {
+  --color-tg-bg: var(--tg-bg);
+  --color-tg-sidebar: var(--tg-sidebar);
+  --color-tg-chat: var(--tg-chat);
+  --color-tg-in: var(--tg-in);
+  --color-tg-out: var(--tg-out);
+  --color-tg-fg: var(--tg-fg);
+  --color-tg-muted: var(--tg-muted);
+  --color-tg-border: var(--tg-border);
+  --color-tg-accent: var(--tg-accent);
+  --color-tg-chip: var(--tg-chip);
+  --color-tg-input: var(--tg-input);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--tg-bg);
+  color: var(--tg-fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.chat-wallpaper {
+  background-color: var(--tg-chat);
+  background-image: radial-gradient(
+    circle at 20px 20px,
+    rgb(255 255 255 / 0.06) 2px,
+    transparent 0
+  );
+  background-size: 40px 40px;
+}

@@ -1,0 +1,163 @@
+import type { Message, Profile } from "@/types";
+
+const DEFAULT_PREFS = {
+  genders: ["woman", "man", "nonbinary"] as Profile["preferences"]["genders"],
+  ageMin: 18,
+  ageMax: 45,
+};
+
+function photo(seed: string) {
+  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(seed)}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf`;
+}
+
+export const seedProfiles: Profile[] = [
+  {
+    id: "seed-maya",
+    displayName: "Maya",
+    email: "maya@dearme.demo",
+    passwordHash: "seed",
+    dob: "1998-04-12",
+    gender: "woman",
+    bio: "Weekend hikes, strong coffee, and terrible puns. Looking for someone who laughs easily.",
+    city: "Austin",
+    interests: ["Hiking", "Coffee", "Indie film"],
+    goal: "long-term",
+    photos: [photo("Maya"), photo("Maya2")],
+    hidden: false,
+    showOnline: true,
+    isOnline: true,
+    lastSeen: new Date().toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+  {
+    id: "seed-jordan",
+    displayName: "Jordan",
+    email: "jordan@dearme.demo",
+    passwordHash: "seed",
+    dob: "1995-11-03",
+    gender: "nonbinary",
+    bio: "Designer by day, vinyl collector by night. Let’s trade playlists.",
+    city: "Brooklyn",
+    interests: ["Music", "Design", "Food"],
+    goal: "figuring-out",
+    photos: [photo("Jordan"), photo("JordanArt")],
+    hidden: false,
+    showOnline: true,
+    isOnline: true,
+    lastSeen: new Date().toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+  {
+    id: "seed-leo",
+    displayName: "Leo",
+    email: "leo@dearme.demo",
+    passwordHash: "seed",
+    dob: "1993-07-22",
+    gender: "man",
+    bio: "Chef who actually cooks on first dates. Dog dad to a very opinionated beagle.",
+    city: "Chicago",
+    interests: ["Cooking", "Dogs", "Travel"],
+    goal: "long-term",
+    photos: [photo("Leo"), photo("LeoChef")],
+    hidden: false,
+    showOnline: true,
+    isOnline: false,
+    lastSeen: new Date(Date.now() - 1000 * 60 * 38).toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+  {
+    id: "seed-priya",
+    displayName: "Priya",
+    email: "priya@dearme.demo",
+    passwordHash: "seed",
+    dob: "2000-01-18",
+    gender: "woman",
+    bio: "Software by weekday, salsa by weekend. 18+ and looking for genuine conversation.",
+    city: "Seattle",
+    interests: ["Dancing", "Coding", "Yoga"],
+    goal: "casual",
+    photos: [photo("Priya"), photo("PriyaDance")],
+    hidden: false,
+    showOnline: true,
+    isOnline: true,
+    lastSeen: new Date().toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+  {
+    id: "seed-noah",
+    displayName: "Noah",
+    email: "noah@dearme.demo",
+    passwordHash: "seed",
+    dob: "1991-09-09",
+    gender: "man",
+    bio: "Teacher, amateur astronomer, and serial museum visitor.",
+    city: "Denver",
+    interests: ["Astronomy", "Books", "Museums"],
+    goal: "friendship",
+    photos: [photo("Noah")],
+    hidden: false,
+    showOnline: false,
+    isOnline: false,
+    lastSeen: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+  {
+    id: "seed-aisha",
+    displayName: "Aisha",
+    email: "aisha@dearme.demo",
+    passwordHash: "seed",
+    dob: "1997-02-28",
+    gender: "woman",
+    bio: "Photographer who notices golden hour everywhere. Let’s wander a new neighborhood.",
+    city: "Los Angeles",
+    interests: ["Photography", "Film", "Markets"],
+    goal: "long-term",
+    photos: [photo("Aisha"), photo("AishaCam")],
+    hidden: false,
+    showOnline: true,
+    isOnline: false,
+    lastSeen: new Date(Date.now() - 1000 * 60 * 12).toISOString(),
+    preferences: DEFAULT_PREFS,
+    seed: true,
+  },
+];
+
+export const demoReplies: Record<string, string[]> = {
+  "seed-maya": [
+    "Hey! Loved your profile — coffee or a walk this week?",
+    "I’m free after 6 most evenings.",
+  ],
+  "seed-jordan": [
+    "Hi! Sending a track you’d probably like: anything by Khruangbin.",
+    "Also, Brooklyn has a new record shop in Greenpoint if you’re around.",
+  ],
+  "seed-leo": [
+    "If we match, I make a mean lemon pasta. Fair warning.",
+    "What’s your go-to comfort food?",
+  ],
+  "seed-priya": ["Hola! How’s your week going?", "Salsa socials are Thu + Sat if that’s your scene."],
+  "seed-noah": ["Hi there — always happy to talk books or quiet hikes."],
+  "seed-aisha": ["Golden hour in LA hits different. What’s your city like in the evenings?"],
+};
+
+export function starterMessages(
+  conversationId: string,
+  seedUserId: string,
+): Message[] {
+  const lines = demoReplies[seedUserId] ?? ["Hey! Nice to meet you."];
+  return [
+    {
+      id: crypto.randomUUID(),
+      conversationId,
+      senderId: seedUserId,
+      text: lines[0],
+      createdAt: new Date(Date.now() - 1000 * 60 * 8).toISOString(),
+      status: "delivered",
+    },
+  ];
+}
