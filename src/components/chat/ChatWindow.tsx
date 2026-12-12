@@ -19,24 +19,42 @@ import { useAppStore, useMe } from "@/store/useAppStore";
 export function ChatWindow({ conversationId }: { conversationId: string }) {
   const router = useRouter();
   const me = useMe();
-  const conversation = useAppStore((s) =>
-    s.conversations.find((c) => c.id === conversationId),
-  );
-  const other = useAppStore((s) =>
-    conversation ? s.otherParticipant(conversation) : undefined,
-  );
-  const messages = useAppStore((s) =>
-    s.messages
-      .filter((m) => m.conversationId === conversationId)
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
-  );
+  const conversations = useAppStore((s) => s.conversations);
+  const profiles = useAppStore((s) => s.profiles);
+  const allMessages = useAppStore((s) => s.messages);
+  const blocks = useAppStore((s) => s.blocks);
   const sendMessage = useAppStore((s) => s.sendMessage);
   const markRead = useAppStore((s) => s.markRead);
   const blockUser = useAppStore((s) => s.blockUser);
   const reportUser = useAppStore((s) => s.reportUser);
-  const isBlocked = useAppStore((s) =>
-    me && other ? s.isBlockedEitherWay(me.id, other.id) : false,
+
+  const conversation = useMemo(
+    () => conversations.find((c) => c.id === conversationId),
+    [conversations, conversationId],
   );
+
+  const other = useMemo(() => {
+    if (!me || !conversation) return undefined;
+    const otherId = conversation.participantIds.find((id) => id !== me.id);
+    return profiles.find((p) => p.id === otherId);
+  }, [me, conversation, profiles]);
+
+  const messages = useMemo(
+    () =>
+      allMessages
+        .filter((m) => m.conversationId === conversationId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+    [allMessages, conversationId],
+  );
+
+  const isBlocked = useMemo(() => {
+    if (!me || !other) return false;
+    return blocks.some(
+      (bl) =>
+        (bl.blockerId === me.id && bl.blockedId === other.id) ||
+        (bl.blockerId === other.id && bl.blockedId === me.id),
+    );
+  }, [me, other, blocks]);
 
   const [text, setText] = useState("");
   const [menu, setMenu] = useState(false);
@@ -46,8 +64,10 @@ export function ChatWindow({ conversationId }: { conversationId: string }) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    markRead(conversationId);
-  }, [conversationId, messages.length, markRead]);
+    if (conversationId && me) {
+      void markRead(conversationId);
+    }
+  }, [conversationId, messages.length, markRead, me]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
