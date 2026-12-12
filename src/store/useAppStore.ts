@@ -473,3 +473,10 @@ const otherId = conversation.participantIds.find((id) => id !== me.id);
 return get().profiles.find((p) => p.id === otherId);
 },
 }));
+
+export function useMe() {
+  return useAppStore((s) => {
+    if (!s.session) return undefined;
+    return s.profiles.find((p) => p.id === s.session?.userId);
+  });
+}
